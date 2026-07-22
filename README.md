@@ -18,6 +18,20 @@ gyeot-site/
 └── README.md
 ```
 
+## SEO 설정 (구글/네이버)
+
+이 프로젝트에는 다음이 이미 반영되어 있습니다:
+- title / meta description / meta keywords (핵심 키워드: 시니어 라이프 파트너, 시니어 동행 서비스 등)
+- Open Graph / Twitter Card (카카오톡·문자 링크 공유 미리보기용)
+- JSON-LD 구조화 데이터 (Service 스키마)
+- robots.txt, sitemap.xml
+- google-site-verification / naver-site-verification meta 태그 (플레이스홀더 — 실제 발급 코드로 교체 필요)
+
+**⚠️ 실제 도메인이 정해지면 아래 파일의 `https://gyeot-life-partner.netlify.app/` 부분을 실제 도메인으로 전부 교체해야 합니다:**
+- `index.html` (canonical, og:url, JSON-LD provider url)
+- `robots.txt` (Sitemap 경로)
+- `sitemap.xml` (loc 경로)
+
 ## 배포 방법 (GitHub → Netlify 자동 배포)
 
 1. 이 폴더 내용을 GitHub 저장소에 push
