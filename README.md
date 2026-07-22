@@ -27,10 +27,12 @@ gyeot-site/
 - robots.txt, sitemap.xml
 - google-site-verification / naver-site-verification meta 태그 (플레이스홀더 — 실제 발급 코드로 교체 필요)
 
-**⚠️ 실제 도메인이 정해지면 아래 파일의 `https://gyeot-life-partner.netlify.app/` 부분을 실제 도메인으로 전부 교체해야 합니다:**
+**✅ 실제 도메인(`https://gyeot.netlify.app/`)으로 이미 반영 완료:**
 - `index.html` (canonical, og:url, JSON-LD provider url)
 - `robots.txt` (Sitemap 경로)
 - `sitemap.xml` (loc 경로)
+
+커스텀 도메인을 추가로 연결하시면, 그때 다시 한 번 이 값들을 새 도메인으로 교체해야 합니다.
 
 ## 배포 방법 (GitHub → Netlify 자동 배포)
 

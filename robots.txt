@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gyeot-life-partner.netlify.app/sitemap.xml
+Sitemap: https://gyeot.netlify.app/sitemap.xml
