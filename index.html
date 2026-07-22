@@ -64,13 +64,32 @@
   .nav-cta{
     background:transparent; border:1px solid var(--gold-bright); color:var(--gold-bright);
     padding:9px 20px; font-size:13px; letter-spacing:0.03em; border-radius:2px;
-    text-decoration:none; transition:all .25s;
+    text-decoration:none; transition:all .25s; white-space:nowrap;
   }
   .nav-cta:hover{ background:var(--gold-bright); color:var(--pine); }
-  .nav-toggle{ display:none; }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{
+    display:none; background:none; border:none; cursor:pointer; padding:6px; width:34px; height:34px;
+    position:relative; flex-shrink:0;
+  }
+  .nav-toggle span{
+    display:block; width:20px; height:1.6px; background:var(--ivory); margin:5px auto 0;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle span:first-child{ margin-top:0; }
+  .nav-toggle.active span:nth-child(1){ transform:translateY(6.6px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2){ opacity:0; }
+  .nav-toggle.active span:nth-child(3){ transform:translateY(-6.6px) rotate(-45deg); }
+  .mobile-panel{ max-height:0; overflow:hidden; background:var(--pine-soft); transition:max-height .35s ease; }
+  .mobile-panel a{
+    display:block; padding:15px 24px; color:rgba(246,242,233,0.85); text-decoration:none; font-size:15px;
+    border-top:1px solid var(--line-on-dark);
+  }
+  .mobile-panel a.mobile-cta{ color:var(--gold-bright); font-weight:600; }
+  @media (min-width:801px){ .mobile-panel{ display:none; } }
   @media (max-width:800px){
     nav.links{ display:none; }
-    .nav-toggle{ display:block; color:var(--ivory); background:none; border:none; font-size:22px; cursor:pointer; }
+    .nav-toggle{ display:block; }
   }
 
   /* --- hero --- */
@@ -302,6 +321,45 @@
 
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
   .reveal.in{ opacity:1; transform:none; }
+
+  /* ============ 모바일 최적화 ============ */
+  @media (max-width:640px){
+    .nav{ padding:14px 20px; }
+    .brand{ font-size:16px; gap:8px; }
+    .nav-actions{ gap:10px; }
+    .nav-cta{ padding:8px 14px; font-size:12.5px; }
+
+    .hero{ padding:112px 0 56px; }
+    .eyebrow{ font-size:11.5px; letter-spacing:0.16em; margin-bottom:16px; }
+    .hero h1{ margin-bottom:20px; }
+    .hero p.lead{ font-size:16px; margin-bottom:32px; }
+    .cta-row{ flex-direction:column; gap:12px; }
+    .cta-row .btn-gold, .cta-row .btn-ghost{ width:100%; text-align:center; padding:15px 24px; }
+
+    section{ padding:64px 0; }
+    .moments{ padding:56px 0 60px; }
+    .section-head{ margin-bottom:36px; }
+    .moments .section-head{ margin-bottom:32px; }
+
+    .quote-block{ font-size:19px; padding-left:18px; }
+    .compare-col{ padding:26px 22px; }
+    .tier-card{ padding:28px 24px; }
+    .form-card{ padding:26px 22px; }
+    .contact-shell{ gap:36px; }
+
+    .gap-row{
+      grid-template-columns:1fr auto;
+      grid-template-areas:"label num" "bar bar";
+      row-gap:10px; column-gap:12px; padding:18px 0;
+    }
+    .gap-row .label{ grid-area:label; font-size:14px; }
+    .gap-row .num{ grid-area:num; font-size:19px; }
+    .gap-row .bar-track{ grid-area:bar; }
+  }
+  @media (max-width:420px){
+    .hero h1{ font-size:30px; }
+    .brand span[style]{ font-size:14px !important; letter-spacing:0.12em !important; }
+  }
 </style>
 </head>
 <body>
@@ -324,7 +382,20 @@
       <a href="#partner">파트너</a>
       <a href="#trust">신뢰</a>
     </nav>
-    <a class="nav-cta" href="#contact">상담 신청</a>
+    <div class="nav-actions">
+      <a class="nav-cta" href="#contact">상담 신청</a>
+      <button class="nav-toggle" aria-label="메뉴 열기/닫기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel">
+    <a href="#insight">이야기</a>
+    <a href="#service">서비스</a>
+    <a href="#membership">멤버십</a>
+    <a href="#partner">파트너</a>
+    <a href="#trust">신뢰</a>
+    <a class="mobile-cta" href="#contact">상담 신청</a>
   </div>
 </header>
 
@@ -355,7 +426,7 @@
   <div class="wrap">
     <div class="section-head reveal" style="margin:0 0 44px;">
       <div class="eyebrow">동행의 순간들</div>
-      <h2>완벽한 하루에 단 하나, 사람이 빠져 있습니다.</h2>
+      <h2>완벽한 하루에 단 하나,<br>사람이 빠져 있습니다.</h2>
       <p>부족한 건 없습니다. 다만, 함께할 사람이 없을 뿐입니다.</p>
     </div>
     <div class="moment-grid reveal">
@@ -588,6 +659,21 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15 });
   items.forEach(i=>io.observe(i));
+
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobilePanel = document.querySelector('.mobile-panel');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = mobilePanel.classList.toggle('open');
+    navToggle.classList.toggle('active', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mobilePanel.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      mobilePanel.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 </script>
 
 </body>
