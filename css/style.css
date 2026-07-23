@@ -125,7 +125,7 @@
   }
   .hero-visual svg{ width:100%; height:auto; display:block; }
   .hero-visual-caption{
-    margin-top:16px; font-size:12.5px; letter-spacing:0.03em; color:rgba(246,242,233,0.55); text-align:center;
+    margin-top:16px; font-size:13px; letter-spacing:0.03em; color:rgba(246,242,233,0.88); font-weight:500; text-align:center;
   }
   .eyebrow{
     font-size:13px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-bright);
@@ -257,6 +257,52 @@
   .tier-card.featured .tier-btn{ border-color:var(--gold-bright); color:var(--gold-bright); }
   .tier-card.featured .tier-btn:hover{ background:var(--gold-bright); color:var(--pine); }
   .addon-note{ margin-top:32px; font-size:13.5px; color:var(--ink-soft); }
+
+  /* --- 티어 아코디언 (details/summary, JS 불필요) --- */
+  summary{ list-style:none; }
+  summary::-webkit-details-marker{ display:none; }
+  .tier-details{ margin-top:4px; }
+  .tier-toggle{
+    cursor:pointer; list-style:none;
+    display:flex; align-items:center; justify-content:center; gap:11px;
+    border-top:1px solid var(--line); padding:17px 0 15px;
+    font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--ink); transition:color .2s;
+  }
+  .tier-toggle:hover{ color:var(--burgundy); }
+  .tier-toggle::-webkit-details-marker{ display:none; }
+  .tier-toggle::marker{ content:""; }
+  .tier-card.featured .tier-toggle{ border-top:1px solid var(--line-on-dark); color:rgba(246,242,233,0.8); }
+  .tier-card.featured .tier-toggle:hover{ color:var(--gold-bright); }
+
+  .tier-toggle-icon{
+    position:relative; width:19px; height:19px; border:1px solid var(--gold); border-radius:50%;
+    flex-shrink:0; transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .tier-toggle-icon::before, .tier-toggle-icon::after{
+    content:""; position:absolute; background:var(--gold);
+  }
+  .tier-toggle-icon::before{ top:50%; left:5px; right:5px; height:1px; transform:translateY(-50%); }
+  .tier-toggle-icon::after{ left:50%; top:5px; bottom:5px; width:1px; transform:translateX(-50%); }
+  .tier-card.featured .tier-toggle-icon{ border-color:var(--gold-bright); }
+  .tier-card.featured .tier-toggle-icon::before,
+  .tier-card.featured .tier-toggle-icon::after{ background:var(--gold-bright); }
+  .tier-details[open] .tier-toggle-icon{ transform:rotate(45deg); }
+
+  .label-open{ display:none; }
+  .tier-details[open] .label-closed{ display:none; }
+  .tier-details[open] .label-open{ display:inline; }
+  .tier-detail-recommend{
+    font-size:12.5px; color:var(--ink-soft); font-style:italic; margin:10px 0 14px; line-height:1.6;
+  }
+  .tier-card.featured .tier-detail-recommend{ color:rgba(246,242,233,0.6); }
+  .benefit-list{ list-style:none; padding:0; margin:0 0 4px; }
+  .benefit-list li{
+    display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-top:1px solid var(--line);
+    font-size:13.5px; line-height:1.55;
+  }
+  .tier-card.featured .benefit-list li{ border-top:1px solid var(--line-on-dark); color:rgba(246,242,233,0.85); }
+  .benefit-list .emoji{ font-size:15px; flex-shrink:0; line-height:1.4; }
 
   /* --- 파트너 4단계 --- */
   .steps{ display:grid; gap:0; counter-reset:step; }
