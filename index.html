@@ -370,33 +370,43 @@
       </div>
       <div class="form-card reveal">
         <form id="contactForm">
-          <div class="field"><label>성함</label><input type="text" name="name" required placeholder="홍길동"></div>
-          <div class="field"><label>연락처</label><input type="tel" name="phone" required placeholder="010-0000-0000"></div>
-          <div class="field">
-            <label>관심 멤버십</label>
-            <select name="tier">
-              <option>에센셜 (150만원)</option>
-              <option>시그니처 (280만원)</option>
-              <option>프라이빗 클럽 (500만원~)</option>
-              <option>상담 후 결정</option>
-            </select>
+          <div class="form-fields" id="formFields">
+            <div class="field"><label>성함</label><input type="text" name="name" required placeholder="홍길동"></div>
+            <div class="field"><label>연락처</label><input type="tel" name="phone" required placeholder="010-0000-0000"></div>
+            <div class="field">
+              <label>관심 멤버십</label>
+              <select name="tier">
+                <option>에센셜 (150만원)</option>
+                <option>시그니처 (280만원)</option>
+                <option>프라이빗 클럽 (500만원~)</option>
+                <option>상담 후 결정</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>알게 되신 경로</label>
+              <select name="channel">
+                <option>PB(프라이빗뱅킹) 담당자 소개</option>
+                <option>하이엔드 레지던스 안내</option>
+                <option>자녀·가족 추천</option>
+                <option>지인 소개</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <input type="hidden" name="_subject" value="[곁 GYEOT] 새 상담 신청이 도착했습니다">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <button class="submit-btn" type="submit" id="submitBtn">상담 신청 보내기</button>
+            <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note" style="margin-top:10px; font-size:12px;">수신 담당: come1252@naver.com · 신청 즉시 담당 매니저에게 전달됩니다.</p>
           </div>
-          <div class="field">
-            <label>알게 되신 경로</label>
-            <select name="channel">
-              <option>PB(프라이빗뱅킹) 담당자 소개</option>
-              <option>하이엔드 레지던스 안내</option>
-              <option>자녀·가족 추천</option>
-              <option>지인 소개</option>
-              <option>기타</option>
-            </select>
+          <div class="form-success" id="formSuccess" hidden role="status" aria-live="polite">
+            <div class="form-success-icon">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M7 12.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>상담 신청이 정상적으로 전송되었습니다.</h4>
+            <p>담당 매니저가 확인 후 곧 연락드리겠습니다.<br>영업일 기준 1일 이내 회신을 원칙으로 합니다.</p>
+            <button type="button" class="form-success-reset" id="formResetBtn">새 상담 신청 작성하기</button>
           </div>
-          <input type="hidden" name="_subject" value="[곁 GYEOT] 새 상담 신청이 도착했습니다">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <button class="submit-btn" type="submit" id="submitBtn">상담 신청 보내기</button>
-          <p class="form-note" id="formStatus"></p>
-          <p class="form-note" style="margin-top:10px; font-size:12px;">수신 담당: come1252@naver.com · 신청 즉시 담당 매니저에게 전달됩니다.</p>
         </form>
       </div>
     </div>

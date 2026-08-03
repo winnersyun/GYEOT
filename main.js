@@ -21,8 +21,11 @@ const items = document.querySelectorAll('.reveal');
 
   // --- 상담 신청 폼: FormSubmit.co 실서비스 이메일 전송 연동 (가입/키 발급 불필요) ---
   const contactForm = document.getElementById('contactForm');
+  const formFields = document.getElementById('formFields');
+  const formSuccess = document.getElementById('formSuccess');
   const formStatus = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
+  const formResetBtn = document.getElementById('formResetBtn');
   const FORMSUBMIT_EMAIL = 'come1252@naver.com';
   if (contactForm) {
     contactForm.addEventListener('submit', async (e)=>{
@@ -38,10 +41,10 @@ const items = document.querySelectorAll('.reveal');
           headers: { 'Accept': 'application/json' },
           body: formData
         });
-        const result = await res.json();
         if (res.ok) {
-          formStatus.textContent = '신청이 접수되었습니다. 담당 매니저가 곧 연락드리겠습니다.';
-          formStatus.style.color = 'var(--pine)';
+          // 신청 완료: 입력폼을 감추고 체크마크 확인 패널을 즉시 노출해 전송 여부를 바로 인지시킴
+          formFields.style.display = 'none';
+          formSuccess.hidden = false;
           contactForm.reset();
         } else {
           formStatus.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해주세요.';
@@ -54,5 +57,12 @@ const items = document.querySelectorAll('.reveal');
         submitBtn.disabled = false;
         submitBtn.textContent = '상담 신청 보내기';
       }
+    });
+  }
+  if (formResetBtn) {
+    formResetBtn.addEventListener('click', ()=>{
+      formSuccess.hidden = true;
+      formFields.style.display = '';
+      formStatus.textContent = '';
     });
   }
